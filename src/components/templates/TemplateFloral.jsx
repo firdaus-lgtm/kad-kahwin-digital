@@ -117,7 +117,7 @@ export default function TemplateFloral({ data, isOpen, onOpen, wishes, onAddWish
             &ldquo;{data.quote}&rdquo;
           </p>
           <p className="mt-2.5 text-xs font-semibold tracking-wider uppercase" style={{ color: '#5c7361' }}>
-            &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+            {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
           </p>
         </div>
       </section>
@@ -245,7 +245,7 @@ export default function TemplateFloral({ data, isOpen, onOpen, wishes, onAddWish
               className="aspect-square overflow-hidden rounded-2xl"
               style={{ border: '1px solid #ebd6dc' }}
             >
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

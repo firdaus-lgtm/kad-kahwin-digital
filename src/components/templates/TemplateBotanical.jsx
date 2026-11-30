@@ -119,7 +119,7 @@ export default function TemplateBotanical({ data, isOpen, onOpen, wishes, onAddW
             &ldquo;{data.quote}&rdquo;
           </p>
           <p className="text-[11px] font-bold tracking-[0.1em] uppercase" style={{ color: '#4a5d23' }}>
-            &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+            {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
           </p>
         </div>
       </section>
@@ -248,7 +248,7 @@ export default function TemplateBotanical({ data, isOpen, onOpen, wishes, onAddW
               className="aspect-square overflow-hidden rounded-xl"
               style={{ border: '1px solid #c5ccb2' }}
             >
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

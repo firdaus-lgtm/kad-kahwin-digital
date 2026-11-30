@@ -4,7 +4,7 @@ import { MessageSquareHeart, Send, UserCheck } from 'lucide-react'
 const VARIANT_STYLES = {
   royal: {
     borderTop: '1px solid rgba(207, 168, 85, 0.25)',
-    kickerColor: '#9c792e',
+    kickerColor: '#7c5e1c',
     titleColor: '#5c0a14',
     titleClass: 'font-serif-royal text-xl font-semibold',
     cardBg: '#ffffff',
@@ -115,6 +115,7 @@ export default function GuestbookSection({
   const [guestName, setGuestName] = useState('')
   const [guestAttendance, setGuestAttendance] = useState('Hadir')
   const [guestMessage, setGuestMessage] = useState('')
+  const [formError, setFormError] = useState('')
 
   const s = VARIANT_STYLES[variant] || VARIANT_STYLES.royal
 
@@ -122,7 +123,11 @@ export default function GuestbookSection({
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (!guestName.trim() || !guestMessage.trim()) return
+    if (!guestName.trim() || !guestMessage.trim()) {
+      setFormError('Sila masukkan nama dan ucapan anda sebelum menghantar.')
+      return
+    }
+    setFormError('')
     onAddWish?.({
       id: Date.now(),
       name: guestName.trim(),
@@ -144,7 +149,7 @@ export default function GuestbookSection({
         className="flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-[0.24em] uppercase"
         style={{ color: s.kickerColor }}
       >
-        <MessageSquareHeart className="h-3.5 w-3.5" />
+        <MessageSquareHeart aria-hidden="true" className="h-3.5 w-3.5" />
         <span>Titipan Doa</span>
       </p>
       <h3 className={`mt-1 mb-4 ${s.titleClass}`} style={{ color: s.titleColor }}>
@@ -154,82 +159,128 @@ export default function GuestbookSection({
       {/* Borang Hantar Ucapan */}
       <form
         onSubmit={handleSubmit}
+        noValidate
         className={`${s.cardRadius} mb-4 space-y-2.5 p-4 text-left shadow-xs`}
         style={{ backgroundColor: s.cardBg, border: s.cardBorder }}
       >
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          <input
-            id="guestbook-input-name"
-            type="text"
-            value={guestName}
-            onChange={(e) => setGuestName(e.target.value)}
-            placeholder="Nama anda..."
-            aria-label="Nama tetamu"
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 outline-none focus:border-stone-800"
-          />
+          <div>
+            <label
+              htmlFor="guestbook-input-name"
+              className="mb-1 block text-[11px] font-semibold"
+              style={{ color: s.textColor }}
+            >
+              Nama Tetamu
+            </label>
+            <input
+              id="guestbook-input-name"
+              type="text"
+              value={guestName}
+              onChange={(e) => {
+                setGuestName(e.target.value)
+                if (formError) setFormError('')
+              }}
+              placeholder="Nama anda..."
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 focus:border-stone-900"
+            />
+          </div>
 
-          <select
-            id="guestbook-select-attendance"
-            value={guestAttendance}
-            onChange={(e) => setGuestAttendance(e.target.value)}
-            aria-label="Status kehadiran"
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 outline-none focus:border-stone-800"
-          >
-            <option value="Hadir">Insya-Allah Hadir</option>
-            <option value="Tidak Pasti">Masih Dalam Perancangan</option>
-            <option value="Tidak Hadir">Maaf, Tidak Dapat Hadir</option>
-          </select>
+          <div>
+            <label
+              htmlFor="guestbook-select-attendance"
+              className="mb-1 block text-[11px] font-semibold"
+              style={{ color: s.textColor }}
+            >
+              Kehadiran
+            </label>
+            <select
+              id="guestbook-select-attendance"
+              value={guestAttendance}
+              onChange={(e) => setGuestAttendance(e.target.value)}
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 focus:border-stone-900"
+            >
+              <option value="Hadir">Insya-Allah Hadir</option>
+              <option value="Tidak Pasti">Masih Dalam Perancangan</option>
+              <option value="Tidak Hadir">Maaf, Tidak Dapat Hadir</option>
+            </select>
+          </div>
         </div>
 
-        <textarea
-          id="guestbook-input-message"
-          rows={2}
-          value={guestMessage}
-          onChange={(e) => setGuestMessage(e.target.value)}
-          placeholder="Tulis ucapan & doa buat mempelai..."
-          aria-label="Ucapan tetamu"
-          className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 outline-none focus:border-stone-800"
-        />
+        <div>
+          <label
+            htmlFor="guestbook-input-message"
+            className="mb-1 block text-[11px] font-semibold"
+            style={{ color: s.textColor }}
+          >
+            Ucapan &amp; Doa
+          </label>
+          <textarea
+            id="guestbook-input-message"
+            rows={2}
+            value={guestMessage}
+            onChange={(e) => {
+              setGuestMessage(e.target.value)
+              if (formError) setFormError('')
+            }}
+            placeholder="Tulis ucapan & doa buat mempelai..."
+            className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs text-stone-900 focus:border-stone-900"
+          />
+        </div>
+
+        {formError && (
+          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-2.5 py-1.5 text-[11px] font-medium text-red-700">
+            {formError}
+          </p>
+        )}
 
         <button
           id="guestbook-submit-btn"
           type="submit"
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition-opacity hover:opacity-90"
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold tracking-wider uppercase transition-opacity hover:opacity-90 active:opacity-80"
           style={{ background: s.btnBg, color: s.btnColor }}
         >
-          <Send className="h-3.5 w-3.5" />
+          <Send aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Hantar Ucapan</span>
         </button>
       </form>
 
       {/* Senarai Ucapan */}
       <div className="max-h-56 space-y-2.5 overflow-y-auto pr-0.5 text-left">
-        {wishes.map((item) => (
-          <article
-            key={item.id}
-            className="rounded-xl p-3"
-            style={{ backgroundColor: s.itemBg, border: s.itemBorder }}
+        {wishes.length === 0 ? (
+          <p
+            className="rounded-xl p-4 text-center text-xs"
+            style={{ backgroundColor: s.itemBg, border: s.itemBorder, color: s.mutedColor }}
           >
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <p className="text-xs font-bold" style={{ color: s.titleColor }}>
-                {item.name}
+            Belum ada ucapan tetamu. Jadilah yang pertama menitipkan doa buat mempelai.
+          </p>
+        ) : (
+          wishes.map((item) => (
+            <article
+              key={item.id}
+              className="rounded-xl p-3"
+              style={{ backgroundColor: s.itemBg, border: s.itemBorder }}
+            >
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <p className="text-xs font-bold" style={{ color: s.titleColor }}>
+                  {item.name}
+                </p>
+                <span
+                  className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
+                  style={{ backgroundColor: s.badgeBg, color: s.badgeColor }}
+                >
+                  <UserCheck aria-hidden="true" className="h-2.5 w-2.5" />
+                  {item.attendance}
+                </span>
+              </div>
+              <p className="text-xs leading-relaxed" style={{ color: s.textColor }}>
+                &ldquo;{item.message}&rdquo;
               </p>
-              <span
-                className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-semibold"
-                style={{ backgroundColor: s.badgeBg, color: s.badgeColor }}
-              >
-                <UserCheck className="h-2.5 w-2.5" />
-                {item.attendance}
-              </span>
-            </div>
-            <p className="text-xs leading-relaxed" style={{ color: s.textColor }}>
-              &ldquo;{item.message}&rdquo;
-            </p>
-            <p className="mt-1 text-[10px]" style={{ color: s.mutedColor }}>
-              {item.time}
-            </p>
-          </article>
-        ))}
+              <p className="mt-1 text-[10px]" style={{ color: s.mutedColor }}>
+                {item.time}
+              </p>
+            </article>
+          ))
+        )}
       </div>
     </section>
   )

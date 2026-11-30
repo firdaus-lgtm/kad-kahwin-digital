@@ -122,7 +122,7 @@ export default function TemplateTerracotta({ data, isOpen, onOpen, wishes, onAdd
             &ldquo;{data.quote}&rdquo;
           </p>
           <p className="text-xs font-semibold tracking-wider uppercase" style={{ color: '#b85035' }}>
-            &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+            {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
           </p>
         </div>
       </section>
@@ -251,7 +251,7 @@ export default function TemplateTerracotta({ data, isOpen, onOpen, wishes, onAdd
               className="aspect-square overflow-hidden rounded-2xl"
               style={{ border: '1px solid #dfc3ab' }}
             >
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

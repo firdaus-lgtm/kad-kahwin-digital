@@ -4,7 +4,7 @@ import { Clock } from 'lucide-react'
 const VARIANT_STYLES = {
   royal: {
     borderTop: '1px solid rgba(207, 168, 85, 0.25)',
-    kickerColor: '#9c792e',
+    kickerColor: '#7c5e1c',
     titleColor: '#5c0a14',
     titleClass: 'font-serif-royal text-xl font-semibold',
     boxBg: 'linear-gradient(155deg, #5c0a14 0%, #3a050b 100%)',
@@ -12,8 +12,8 @@ const VARIANT_STYLES = {
     boxRadius: 'rounded-xl',
     numColor: '#e5c985',
     numClass: 'font-serif-royal text-xl font-bold',
-    labelColor: 'rgba(252, 248, 242, 0.8)',
-    statusColor: '#9c792e',
+    labelColor: 'rgba(252, 248, 242, 0.85)',
+    statusColor: '#7c5e1c',
   },
   minimal: {
     borderTop: '1px solid #e7e5e4',
@@ -133,7 +133,7 @@ export default function CountdownSection({ data, variant = 'royal' }) {
         className="flex items-center justify-center gap-1.5 text-[10px] font-bold tracking-[0.24em] uppercase"
         style={{ color: s.kickerColor }}
       >
-        <Clock className="h-3 w-3" />
+        <Clock aria-hidden="true" className="h-3 w-3" />
         <span>Menghitung Hari</span>
       </p>
       <h3 className={`mt-1 mb-4 ${s.titleClass}`} style={{ color: s.titleColor }}>
