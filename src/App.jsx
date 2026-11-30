@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Eye, SlidersHorizontal, Sparkles } from 'lucide-react'
+import { Eye, SlidersHorizontal } from 'lucide-react'
 import ControlPanel from './components/ControlPanel'
 import PreviewPanel from './components/PreviewPanel'
 import ExportModal from './components/ExportModal'
@@ -143,16 +143,19 @@ export default function App() {
   return (
     <div className="flex min-h-dvh flex-col bg-stone-100 text-stone-900">
       {/* Header Aplikasi */}
-      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-stone-200 bg-white/95 px-4 py-3 backdrop-blur-sm sm:px-6">
+      <header className="sticky top-0 z-30 flex items-center justify-between gap-2 border-b border-stone-200 bg-white px-4 py-2.5 sm:px-6">
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5c0a14] text-[#e5c985] shadow-xs">
-            <Sparkles className="h-4 w-4" />
+          <div
+            aria-hidden="true"
+            className="font-serif-royal flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5c0a14] text-sm font-bold tracking-tight text-[#e5c985] shadow-xs"
+          >
+            KK
           </div>
           <div className="min-w-0">
             <h1 className="truncate text-sm font-bold tracking-tight text-stone-900 sm:text-base">
               Pembina Kad Kahwin
             </h1>
-            <p className="hidden text-[11px] text-stone-500 sm:block">
+            <p className="hidden text-[11px] text-stone-600 sm:block">
               Reka, pratonton langsung &amp; eksport kad jemputan anda
             </p>
           </div>
@@ -170,13 +173,13 @@ export default function App() {
             aria-selected={mobileTab === 'editor'}
             type="button"
             onClick={() => setMobileTab('editor')}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               mobileTab === 'editor'
                 ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600'
+                : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <SlidersHorizontal aria-hidden="true" className="h-3.5 w-3.5" />
             <span>Sunting</span>
           </button>
 
@@ -186,13 +189,13 @@ export default function App() {
             aria-selected={mobileTab === 'preview'}
             type="button"
             onClick={() => setMobileTab('preview')}
-            className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
               mobileTab === 'preview'
                 ? 'bg-white text-stone-900 shadow-xs'
-                : 'text-stone-600'
+                : 'text-stone-600 hover:text-stone-900'
             }`}
           >
-            <Eye className="h-3.5 w-3.5" />
+            <Eye aria-hidden="true" className="h-3.5 w-3.5" />
             <span>Pratonton</span>
           </button>
         </div>

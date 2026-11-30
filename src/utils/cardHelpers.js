@@ -89,7 +89,10 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#5c0a14',
       heroText: '#fcf8f2',
       accent: '#cfa855',
+      accentText: '#7c5e1c',
+      btnOpenText: '#3a050b',
       primary: '#5c0a14',
+      btnPrimaryText: '#ffffff',
       text: '#2c181a',
       muted: '#61474a',
       headingFont: "'Playfair Display', Georgia, serif",
@@ -104,7 +107,10 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#1c1917',
       heroText: '#fafaf9',
       accent: '#78716c',
+      accentText: '#57534e',
+      btnOpenText: '#ffffff',
       primary: '#1c1917',
+      btnPrimaryText: '#ffffff',
       text: '#1c1917',
       muted: '#57534e',
       headingFont: "'Plus Jakarta Sans', sans-serif",
@@ -119,9 +125,12 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#fdf2f5',
       heroText: '#4a353b',
       accent: '#5c7361',
+      accentText: '#5c7361',
+      btnOpenText: '#ffffff',
       primary: '#9d5c6c',
+      btnPrimaryText: '#ffffff',
       text: '#4a353b',
-      muted: '#7a5f66',
+      muted: '#6b555b',
       headingFont: "'Great Vibes', cursive",
       bodyFont: "'Cormorant Garamond', Georgia, serif",
       cardBg: '#ffffff',
@@ -134,7 +143,10 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#3a4a24',
       heroText: '#f9f7f0',
       accent: '#8fa368',
+      accentText: '#5c6b3c',
+      btnOpenText: '#1f2a10',
       primary: '#4a5d23',
+      btnPrimaryText: '#ffffff',
       text: '#2f3822',
       muted: '#5d664e',
       headingFont: "'Playfair Display', Georgia, serif",
@@ -149,7 +161,10 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#070d1f',
       heroText: '#f8fafc',
       accent: '#d4af37',
+      accentText: '#f3d87a',
+      btnOpenText: '#0b132b',
       primary: '#d4af37',
+      btnPrimaryText: '#0b132b',
       text: '#f1f5f9',
       muted: '#cbd5e1',
       headingFont: "'Plus Jakarta Sans', sans-serif",
@@ -164,7 +179,10 @@ export function generateStandaloneHtml(cardData, templateId) {
       heroBg: '#9e4129',
       heroText: '#fbf6f0',
       accent: '#d48c6a',
+      accentText: '#a64d32',
+      btnOpenText: '#3a1a0e',
       primary: '#b85035',
+      btnPrimaryText: '#ffffff',
       text: '#4a2e23',
       muted: '#7d5a48',
       headingFont: "'Cormorant Garamond', Georgia, serif",
@@ -181,7 +199,7 @@ export function generateStandaloneHtml(cardData, templateId) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Walimatul Urus — ${escapeHtml(cardData.brideName)} &amp; ${escapeHtml(cardData.groomName)}</title>
+  <title>Walimatul Urus: ${escapeHtml(cardData.brideName)} &amp; ${escapeHtml(cardData.groomName)}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Great+Vibes&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -191,18 +209,21 @@ export function generateStandaloneHtml(cardData, templateId) {
     .cover { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; background: ${t.heroBg}; color: ${t.heroText}; transition: transform 0.75s ease, opacity 0.65s ease; }
     .cover.opened { transform: translateY(-100%); opacity: 0; pointer-events: none; }
     .bismillah { font-family: 'Amiri', serif; font-size: 1.5rem; color: ${t.accent}; margin: 0 0 12px; }
-    .kicker { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: ${t.accent}; margin: 0 0 10px; }
+    .kicker { font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase; color: ${t.accentText}; margin: 0 0 10px; }
+    .hero .kicker { color: ${t.accent}; }
     .names { font-family: ${t.headingFont}; font-size: 2.8rem; margin: 0 0 14px; line-height: 1.15; }
-    .btn-open { margin-top: 22px; padding: 14px 30px; border-radius: 999px; border: 1px solid ${t.accent}; background: ${t.accent}; color: #ffffff; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+    .btn-open { margin-top: 22px; min-height: 44px; padding: 14px 30px; border-radius: 999px; border: 1px solid ${t.accent}; background: ${t.accent}; color: ${t.btnOpenText}; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+    .btn-open:focus-visible, .btn:focus-visible { outline: 2px solid ${t.accent}; outline-offset: 2px; }
     main { max-width: 460px; margin: 0 auto; background: ${t.sheetBg}; min-height: 100vh; display: none; }
     main.visible { display: block; }
     .section { padding: 32px 22px; text-align: center; border-bottom: 1px solid ${t.border}; }
     .hero { background: ${t.heroBg}; color: ${t.heroText}; padding: 44px 22px; }
     .card { background: ${t.cardBg}; border: 1px solid ${t.border}; border-radius: 14px; padding: 20px; margin-top: 14px; text-align: left; }
     .actions { display: grid; gap: 10px; margin-top: 18px; }
-    .btn { display: block; text-align: center; padding: 13px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; }
-    .btn-primary { background: ${t.primary}; color: #ffffff; }
+    .btn { display: block; min-height: 44px; text-align: center; padding: 13px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+    .btn-primary { background: ${t.primary}; color: ${t.btnPrimaryText}; }
     .btn-outline { border: 1.5px solid ${t.primary}; color: ${t.primary}; background: transparent; }
+    @media (prefers-reduced-motion: reduce) { .cover { transition: none; } }
   </style>
 </head>
 <body>
@@ -224,7 +245,7 @@ export function generateStandaloneHtml(cardData, templateId) {
 
     <section class="section">
       <blockquote style="margin:0 0 10px; font-style:italic; color:${t.muted};">&ldquo;${escapeHtml(cardData.quote)}&rdquo;</blockquote>
-      <p style="margin:0; font-size:0.8rem; font-weight:700; color:${t.accent};">&mdash; ${escapeHtml(cardData.quoteSource)}</p>
+      <p style="margin:0; font-size:0.8rem; font-weight:700; color:${t.accentText};">${escapeHtml(cardData.quoteSource)}</p>
     </section>
 
     <section class="section">
@@ -244,7 +265,7 @@ export function generateStandaloneHtml(cardData, templateId) {
     ${cardData.showDuitNowQr ? `<section class="section">
       <p class="kicker">Hadiah &amp; Salam Kaut (DuitNow)</p>
       <div class="card" style="text-align:center;">
-        ${cardData.duitNowQrImage ? `<img src="${cardData.duitNowQrImage}" alt="DuitNow QR" style="width:160px;height:160px;object-fit:contain;margin:0 auto 12px;border-radius:10px;" />` : ''}
+        ${cardData.duitNowQrImage ? `<img src="${cardData.duitNowQrImage}" alt="DuitNow QR" width="160" height="160" style="width:160px;height:160px;object-fit:contain;margin:0 auto 12px;border-radius:10px;" />` : ''}
         <p style="margin:0 0 4px;"><strong>${escapeHtml(cardData.bankName || 'Maybank')}</strong></p>
         <p style="margin:0 0 4px; color:${t.muted};">${escapeHtml(cardData.bankHolder || cardData.brideName)}</p>
         <p style="margin:0; font-family:monospace; font-size:1rem; font-weight:700;">${escapeHtml(cardData.bankAccount || '')}</p>

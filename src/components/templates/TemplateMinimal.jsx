@@ -112,7 +112,7 @@ export default function TemplateMinimal({ data, isOpen, onOpen, wishes, onAddWis
           &ldquo;{data.quote}&rdquo;
         </blockquote>
         <p className="mt-2.5 text-[11px] font-semibold" style={{ color: '#1c1917' }}>
-          &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+          {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
         </p>
       </section>
 
@@ -229,7 +229,7 @@ export default function TemplateMinimal({ data, isOpen, onOpen, wishes, onAddWis
         <div className="grid grid-cols-2 gap-2">
           {GALLERY_IMAGES.map((img) => (
             <div key={img.src} className="aspect-square overflow-hidden" style={{ backgroundColor: '#f5f5f4' }}>
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

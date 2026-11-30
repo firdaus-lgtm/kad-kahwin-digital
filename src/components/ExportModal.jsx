@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Check, Code2, Copy, Download, FileText, Printer, X } from 'lucide-react'
 
 export default function ExportModal({
@@ -12,6 +12,15 @@ export default function ExportModal({
   groomName,
 }) {
   const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!isOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, onClose])
 
   if (!isOpen) return null
 
@@ -48,7 +57,7 @@ export default function ExportModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="export-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/70 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-stone-950/75 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose()
       }}
@@ -60,7 +69,7 @@ export default function ExportModal({
             <h2 id="export-modal-title" className="text-base font-bold text-stone-900">
               Simpan / Jana Kad Kahwin
             </h2>
-            <p className="text-xs text-stone-500">
+            <p className="text-xs text-stone-600">
               Eksport terus ke PDF, cetak, atau muat turun kod HTML yang dijana.
             </p>
           </div>
@@ -69,9 +78,9 @@ export default function ExportModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="cursor-pointer rounded-lg p-1.5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-stone-600 transition hover:bg-stone-100 hover:text-stone-900"
           >
-            <X className="h-5 w-5" />
+            <X aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
 
@@ -82,9 +91,9 @@ export default function ExportModal({
             type="button"
             disabled={isExportingPdf}
             onClick={() => onExportPdf(`kad-kahwin-${slug || 'digital'}.pdf`)}
-            className="flex cursor-pointer flex-col items-start rounded-xl border border-stone-900 bg-stone-900 p-3.5 text-left text-white transition hover:bg-stone-800 disabled:opacity-60"
+            className="flex min-h-[44px] flex-col items-start rounded-xl border border-stone-900 bg-stone-900 p-3.5 text-left text-white transition hover:bg-stone-800 active:bg-stone-950 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <FileText className="mb-2 h-5 w-5 text-amber-300" />
+            <FileText aria-hidden="true" className="mb-2 h-5 w-5 text-amber-300" />
             <span className="text-sm font-semibold">
               {isExportingPdf ? 'Menjana PDF...' : 'Muat Turun PDF'}
             </span>
@@ -97,11 +106,11 @@ export default function ExportModal({
             id="btn-download-html"
             type="button"
             onClick={handleDownloadHtml}
-            className="flex cursor-pointer flex-col items-start rounded-xl border border-stone-300 bg-white p-3.5 text-left text-stone-900 transition hover:border-stone-400 hover:bg-stone-100/60"
+            className="flex min-h-[44px] flex-col items-start rounded-xl border border-stone-300 bg-white p-3.5 text-left text-stone-900 transition hover:border-stone-400 hover:bg-stone-100/60 active:bg-stone-100"
           >
-            <Download className="mb-2 h-5 w-5 text-rose-800" />
+            <Download aria-hidden="true" className="mb-2 h-5 w-5 text-rose-800" />
             <span className="text-sm font-semibold">Muat Turun HTML</span>
-            <span className="mt-0.5 text-[11px] text-stone-500">
+            <span className="mt-0.5 text-[11px] text-stone-600">
               Fail tunggal siap guna
             </span>
           </button>
@@ -110,18 +119,18 @@ export default function ExportModal({
             id="btn-print-card"
             type="button"
             onClick={() => window.print()}
-            className="flex cursor-pointer flex-col items-start rounded-xl border border-stone-300 bg-white p-3.5 text-left text-stone-900 transition hover:border-stone-400 hover:bg-stone-100/60"
+            className="flex min-h-[44px] flex-col items-start rounded-xl border border-stone-300 bg-white p-3.5 text-left text-stone-900 transition hover:border-stone-400 hover:bg-stone-100/60 active:bg-stone-100"
           >
-            <Printer className="mb-2 h-5 w-5 text-stone-700" />
+            <Printer aria-hidden="true" className="mb-2 h-5 w-5 text-stone-700" />
             <span className="text-sm font-semibold">Cetak / Print</span>
-            <span className="mt-0.5 text-[11px] text-stone-500">
+            <span className="mt-0.5 text-[11px] text-stone-600">
               Dialog cetak pelayar
             </span>
           </button>
         </div>
 
         {pdfError && (
-          <div className="mx-5 mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700">
+          <div role="alert" className="mx-5 mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2 text-xs text-red-700">
             {pdfError}
           </div>
         )}
@@ -130,23 +139,23 @@ export default function ExportModal({
         <div className="flex flex-1 flex-col overflow-hidden p-5">
           <div className="mb-2 flex items-center justify-between">
             <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-stone-700">
-              <Code2 className="h-4 w-4" />
+              <Code2 aria-hidden="true" className="h-4 w-4" />
               Kod HTML Dijana
             </span>
             <button
               id="btn-copy-html"
               type="button"
               onClick={handleCopy}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-xs font-semibold text-stone-700 transition hover:bg-stone-100"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 active:bg-stone-200"
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-600" />
+                  <Check aria-hidden="true" className="h-3.5 w-3.5 text-emerald-700" />
                   <span>Disalin!</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
+                  <Copy aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Salin Kod</span>
                 </>
               )}

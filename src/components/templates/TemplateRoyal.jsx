@@ -136,8 +136,8 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
           <p className="mb-3 text-xs leading-relaxed italic" style={{ color: '#61474a' }}>
             &ldquo;{data.quote}&rdquo;
           </p>
-          <p className="text-[11px] font-bold tracking-[0.1em] uppercase" style={{ color: '#9c792e' }}>
-            &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+          <p className="text-[11px] font-bold tracking-[0.1em] uppercase" style={{ color: '#7c5e1c' }}>
+            {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
           </p>
         </div>
       </section>
@@ -147,7 +147,7 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
         className="px-5 py-7 text-center"
         style={{ borderTop: '1px solid rgba(207, 168, 85, 0.25)' }}
       >
-        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#9c792e' }}>
+        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#7c5e1c' }}>
           Dengan Penuh Kesyukuran
         </p>
         <h3 className="font-serif-royal mt-1 mb-4 text-xl font-semibold" style={{ color: '#5c0a14' }}>
@@ -158,7 +158,7 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
           className="mb-4 rounded-xl px-4 py-3 text-xs"
           style={{ backgroundColor: '#f4ece0', border: '1px solid rgba(207, 168, 85, 0.35)' }}
         >
-          <p className="text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: '#9c792e' }}>
+          <p className="text-[10px] font-bold tracking-[0.14em] uppercase" style={{ color: '#7c5e1c' }}>
             Keluarga Pengantin
           </p>
           <p className="font-serif-royal mt-1 font-semibold" style={{ color: '#5c0a14' }}>
@@ -194,7 +194,7 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
         className="px-5 py-7 text-center"
         style={{ borderTop: '1px solid rgba(207, 168, 85, 0.25)' }}
       >
-        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#9c792e' }}>
+        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#7c5e1c' }}>
           Aturcara Majlis
         </p>
         <h3 className="font-serif-royal mt-1 mb-4 text-xl font-semibold" style={{ color: '#5c0a14' }}>
@@ -215,25 +215,25 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
             </p>
             <div className="space-y-2 text-xs" style={{ color: '#2c181a' }}>
               <p className="flex items-center gap-2">
-                <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: '#9c792e' }} />
+                <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: '#7c5e1c' }} />
                 <span>
                   <strong>Tarikh:</strong> {withDay}
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Clock className="h-3.5 w-3.5 shrink-0" style={{ color: '#9c792e' }} />
+                <Clock className="h-3.5 w-3.5 shrink-0" style={{ color: '#7c5e1c' }} />
                 <span>
                   <strong>Akad Nikah:</strong> {data.akadTime || '9:00 Pagi'}
                 </span>
               </p>
               <p className="flex items-center gap-2">
-                <Clock className="h-3.5 w-3.5 shrink-0" style={{ color: '#9c792e' }} />
+                <Clock className="h-3.5 w-3.5 shrink-0" style={{ color: '#7c5e1c' }} />
                 <span>
                   <strong>Jamuan:</strong> {data.eventTime || '12:00 Tengahari'}
                 </span>
               </p>
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#9c792e' }} />
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" style={{ color: '#7c5e1c' }} />
                 <span>
                   <strong>Lokasi:</strong> {data.locationName || 'Dewan Seri Perdana'}
                 </span>
@@ -283,7 +283,7 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
         className="px-5 py-7 text-center"
         style={{ borderTop: '1px solid rgba(207, 168, 85, 0.25)' }}
       >
-        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#9c792e' }}>
+        <p className="text-[10px] font-bold tracking-[0.24em] uppercase" style={{ color: '#7c5e1c' }}>
           Detik Indah
         </p>
         <h3 className="font-serif-royal mt-1 mb-4 text-xl font-semibold" style={{ color: '#5c0a14' }}>
@@ -297,7 +297,7 @@ export default function TemplateRoyal({ data, isOpen, onOpen, wishes, onAddWish 
               className="aspect-square overflow-hidden rounded-xl"
               style={{ border: '1px solid rgba(207, 168, 85, 0.45)' }}
             >
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

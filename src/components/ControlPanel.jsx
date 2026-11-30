@@ -10,7 +10,6 @@ import {
   Play,
   QrCode,
   Quote,
-  Sparkles,
   Download,
   RotateCcw,
   Trash2,
@@ -113,18 +112,18 @@ export default function ControlPanel({
           </div>
 
           <div className="mb-3">
-            <label htmlFor="template-select-dropdown" className="sr-only">
-              Pilih Templat Kad
+            <label htmlFor="template-select-dropdown" className="mb-1 block text-xs font-semibold text-stone-700">
+              Senarai Templat
             </label>
             <select
               id="template-select-dropdown"
               value={selectedTemplate}
               onChange={(e) => onSelectTemplate(e.target.value)}
-              className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm font-semibold text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-xl border border-stone-300 bg-stone-50 px-3 py-2.5 text-sm font-semibold text-stone-900 transition focus:border-stone-900"
             >
               {TEMPLATES.map((tpl) => (
                 <option key={tpl.id} value={tpl.id}>
-                  {tpl.name} — {tpl.desc}
+                  {tpl.name}: {tpl.desc}
                 </option>
               ))}
             </select>
@@ -193,7 +192,7 @@ export default function ControlPanel({
                 value={cardData.brideName}
                 onChange={handleInput('brideName')}
                 placeholder="cth: Fatima Az-Zahra"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
 
@@ -207,7 +206,7 @@ export default function ControlPanel({
                 value={cardData.groomName}
                 onChange={handleInput('groomName')}
                 placeholder="cth: Ahmed Faris"
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
           </div>
@@ -222,7 +221,7 @@ export default function ControlPanel({
                 type="text"
                 value={cardData.brideParents}
                 onChange={handleInput('brideParents')}
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
 
@@ -235,7 +234,7 @@ export default function ControlPanel({
                 type="text"
                 value={cardData.groomParents}
                 onChange={handleInput('groomParents')}
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
           </div>
@@ -263,7 +262,7 @@ export default function ControlPanel({
                 type="date"
                 value={cardData.eventDate}
                 onChange={handleInput('eventDate')}
-                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
 
@@ -279,7 +278,7 @@ export default function ControlPanel({
                   value={cardData.akadTime}
                   onChange={handleInput('akadTime')}
                   placeholder="9:00 Pagi"
-                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                  className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition focus:border-stone-900"
                 />
               </div>
             </div>
@@ -295,7 +294,7 @@ export default function ControlPanel({
               value={cardData.eventTime}
               onChange={handleInput('eventTime')}
               placeholder="12:00 Tengahari - 4:00 Petang"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
             />
           </div>
 
@@ -311,7 +310,7 @@ export default function ControlPanel({
                 value={cardData.locationName}
                 onChange={handleInput('locationName')}
                 placeholder="Dewan Seri Perdana, Kuala Lumpur"
-                className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
           </div>
@@ -326,7 +325,7 @@ export default function ControlPanel({
               value={cardData.mapsUrl}
               onChange={handleInput('mapsUrl')}
               placeholder="https://maps.google.com/..."
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
             />
           </div>
         </section>
@@ -355,7 +354,7 @@ export default function ControlPanel({
                 value={cardData.whatsappPhone}
                 onChange={handleInput('whatsappPhone')}
                 placeholder="60123456789"
-                className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                className="w-full rounded-lg border border-stone-300 bg-white py-2 pr-3 pl-8 text-sm text-stone-900 transition focus:border-stone-900"
               />
             </div>
           </div>
@@ -369,7 +368,7 @@ export default function ControlPanel({
               rows={3}
               value={cardData.quote}
               onChange={handleInput('quote')}
-              className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
             />
           </div>
 
@@ -383,7 +382,7 @@ export default function ControlPanel({
               value={cardData.quoteSource}
               onChange={handleInput('quoteSource')}
               placeholder="Surah Ar-Rum, Ayat 21"
-              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
             />
           </div>
 
@@ -396,7 +395,7 @@ export default function ControlPanel({
               rows={2}
               value={cardData.closingNote}
               onChange={handleInput('closingNote')}
-              className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+              className="w-full resize-none rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
             />
           </div>
         </section>
@@ -438,7 +437,7 @@ export default function ControlPanel({
                   value={cardData.musicTitle}
                   onChange={handleInput('musicTitle')}
                   placeholder="Alunan Klasik Walimatul Urus"
-                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
                 />
               </div>
 
@@ -567,7 +566,7 @@ export default function ControlPanel({
                     value={cardData.bankName}
                     onChange={handleInput('bankName')}
                     placeholder="Maybank / CIMB"
-                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
                   />
                 </div>
 
@@ -581,7 +580,7 @@ export default function ControlPanel({
                     value={cardData.bankAccount}
                     onChange={handleInput('bankAccount')}
                     placeholder="1624 8810 2934"
-                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                    className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
                   />
                 </div>
               </div>
@@ -596,7 +595,7 @@ export default function ControlPanel({
                   value={cardData.bankHolder}
                   onChange={handleInput('bankHolder')}
                   placeholder="Fatima Az-Zahra binti Abdul Rahman"
-                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition outline-none focus:border-stone-900 focus:ring-2 focus:ring-stone-900/10"
+                  className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 transition focus:border-stone-900"
                 />
               </div>
 
@@ -636,9 +635,9 @@ export default function ControlPanel({
           type="button"
           onClick={onResetDefaults}
           title="Tetapkan semula contoh asal"
-          className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100"
+          className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-100 active:bg-stone-200"
         >
-          <RotateCcw className="h-3.5 w-3.5" />
+          <RotateCcw aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Reset</span>
         </button>
 
@@ -646,11 +645,10 @@ export default function ControlPanel({
           id="btn-export-card"
           type="button"
           onClick={onOpenExport}
-          className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-stone-800 active:bg-stone-950"
         >
-          <Download className="h-4 w-4" />
+          <Download aria-hidden="true" className="h-4 w-4" />
           <span>Simpan / Jana Kad</span>
-          <Sparkles className="h-3.5 w-3.5 text-amber-300" />
         </button>
       </div>
     </aside>

@@ -1,4 +1,4 @@
-import { Calendar, Clock, MapPin, MessageCircle, Sparkles } from 'lucide-react'
+import { Calendar, Clock, MailOpen, MapPin, MessageCircle } from 'lucide-react'
 import {
   GALLERY_IMAGES,
   buildWhatsAppLink,
@@ -72,7 +72,7 @@ export default function TemplateMidnight({ data, isOpen, onOpen, wishes, onAddWi
               border: '1px solid #f3d87a',
             }}
           >
-            <Sparkles className="h-4 w-4" />
+            <MailOpen aria-hidden="true" className="h-4 w-4" />
             <span>Buka Jemputan</span>
           </button>
         </div>
@@ -124,7 +124,7 @@ export default function TemplateMidnight({ data, isOpen, onOpen, wishes, onAddWi
             &ldquo;{data.quote}&rdquo;
           </p>
           <p className="text-[11px] font-bold tracking-[0.12em] uppercase" style={{ color: '#d4af37' }}>
-            &mdash; {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
+            {data.quoteSource || 'Surah Ar-Rum, Ayat 21'}
           </p>
         </div>
       </section>
@@ -264,7 +264,7 @@ export default function TemplateMidnight({ data, isOpen, onOpen, wishes, onAddWi
               className="aspect-square overflow-hidden rounded-xl"
               style={{ border: '1px solid rgba(212, 175, 55, 0.35)' }}
             >
-              <img src={img.src} alt={img.alt} className="h-full w-full object-cover" />
+              <img src={img.src} alt={img.alt} width={400} height={300} className="h-full w-full object-cover" />
             </div>
           ))}
         </div>

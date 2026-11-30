@@ -6,7 +6,7 @@ import { sanitizeUrl } from '../utils/cardHelpers'
 const VARIANT_STYLES = {
   royal: {
     borderTop: '1px solid rgba(207, 168, 85, 0.25)',
-    kickerColor: '#9c792e',
+    kickerColor: '#7c5e1c',
     titleColor: '#5c0a14',
     titleClass: 'font-serif-royal text-xl font-semibold',
     cardBg: '#ffffff',
@@ -14,7 +14,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-2xl',
     badgeBg: '#5c0a14',
     badgeColor: '#e5c985',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#2c181a',
     mutedColor: '#61474a',
     qrDark: '#5c0a14',
@@ -31,7 +31,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-none',
     badgeBg: '#1c1917',
     badgeColor: '#ffffff',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#1c1917',
     mutedColor: '#57534e',
     qrDark: '#1c1917',
@@ -48,7 +48,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-3xl',
     badgeBg: '#5c7361',
     badgeColor: '#ffffff',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#4a353b',
     mutedColor: '#6b555b',
     qrDark: '#4a353b',
@@ -65,7 +65,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-2xl',
     badgeBg: '#4a5d23',
     badgeColor: '#f9f7f0',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#2f3822',
     mutedColor: '#5d664e',
     qrDark: '#3a4a24',
@@ -82,7 +82,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-2xl',
     badgeBg: '#d4af37',
     badgeColor: '#0b132b',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#f1f5f9',
     mutedColor: '#94a3b8',
     qrDark: '#0b132b',
@@ -99,7 +99,7 @@ const VARIANT_STYLES = {
     cardRadius: 'rounded-3xl',
     badgeBg: '#b85035',
     badgeColor: '#fbf6f0',
-    duitNowAccent: '#ed2e67',
+    duitNowAccent: '#c81e53',
     textColor: '#4a2e23',
     mutedColor: '#7d5a48',
     qrDark: '#7a3420',
@@ -110,7 +110,9 @@ const VARIANT_STYLES = {
 
 export default function QrGiftSection({ data, variant = 'royal' }) {
   const [locationQrUrl, setLocationQrUrl] = useState('')
+  const [locationQrError, setLocationQrError] = useState('')
   const [duitNowFallbackUrl, setDuitNowFallbackUrl] = useState('')
+  const [duitNowQrError, setDuitNowQrError] = useState('')
   const [copiedAcc, setCopiedAcc] = useState(false)
 
   const s = VARIANT_STYLES[variant] || VARIANT_STYLES.royal
@@ -127,9 +129,14 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
       color: { dark: s.qrDark, light: '#ffffff' },
     })
       .then((url) => {
-        if (active) setLocationQrUrl(url)
+        if (active) {
+          setLocationQrError('')
+          setLocationQrUrl(url)
+        }
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setLocationQrError('Kod QR lokasi gagal dijana. Sila semak pautan Google Maps.')
+      })
     return () => {
       active = false
     }
@@ -145,9 +152,14 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
       color: { dark: '#2c181a', light: '#ffffff' },
     })
       .then((url) => {
-        if (active) setDuitNowFallbackUrl(url)
+        if (active) {
+          setDuitNowQrError('')
+          setDuitNowFallbackUrl(url)
+        }
       })
-      .catch(() => {})
+      .catch(() => {
+        if (active) setDuitNowQrError('Kod QR DuitNow gagal dijana.')
+      })
     return () => {
       active = false
     }
@@ -189,23 +201,29 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
             style={{ backgroundColor: s.cardBg, border: s.cardBorder }}
           >
             <div className="mb-3 flex items-center justify-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" style={{ color: s.titleColor }} />
+              <MapPin aria-hidden="true" className="h-3.5 w-3.5" style={{ color: s.titleColor }} />
               <p className="text-xs font-bold tracking-wider uppercase" style={{ color: s.titleColor }}>
                 QR Lokasi Google Maps
               </p>
             </div>
 
-            {locationQrUrl ? (
+            {locationQrError ? (
+              <p role="alert" className="mx-auto max-w-[220px] rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                {locationQrError}
+              </p>
+            ) : locationQrUrl ? (
               <div className="mx-auto inline-block rounded-xl bg-white p-2.5 shadow-xs" style={{ border: '1px solid #e7e5e4' }}>
                 <img
                   src={locationQrUrl}
                   alt="Kod QR Lokasi Google Maps"
+                  width={128}
+                  height={128}
                   className="mx-auto h-32 w-32 object-contain"
                 />
               </div>
             ) : (
-              <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-xl bg-stone-100">
-                <QrCode className="h-8 w-8 text-stone-400" />
+              <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-xl bg-stone-100" aria-label="Menjana kod QR lokasi">
+                <QrCode aria-hidden="true" className="h-8 w-8 text-stone-500" />
               </div>
             )}
 
@@ -222,7 +240,7 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
             style={{ backgroundColor: s.cardBg, border: s.cardBorder }}
           >
             <div className="mb-2 flex items-center justify-center gap-1.5">
-              <Gift className="h-3.5 w-3.5" style={{ color: s.duitNowAccent }} />
+              <Gift aria-hidden="true" className="h-3.5 w-3.5" style={{ color: s.duitNowAccent }} />
               <span
                 className="rounded-full px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-white uppercase"
                 style={{ backgroundColor: s.duitNowAccent }}
@@ -235,7 +253,11 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
               Hadiah &amp; Salam Kaut Digital
             </p>
 
-            {data.duitNowQrImage || duitNowFallbackUrl ? (
+            {duitNowQrError && !data.duitNowQrImage ? (
+              <p role="alert" className="mx-auto max-w-[220px] rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                {duitNowQrError}
+              </p>
+            ) : data.duitNowQrImage || duitNowFallbackUrl ? (
               <div
                 className="mx-auto inline-block rounded-xl bg-white p-2.5 shadow-xs"
                 style={{ border: `2px solid ${s.duitNowAccent}` }}
@@ -243,12 +265,14 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
                 <img
                   src={data.duitNowQrImage || duitNowFallbackUrl}
                   alt="Kod QR DuitNow Hadiah"
+                  width={144}
+                  height={144}
                   className="mx-auto h-36 w-36 object-contain"
                 />
               </div>
             ) : (
-              <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-xl bg-stone-100">
-                <QrCode className="h-8 w-8 text-stone-400" />
+              <div className="mx-auto flex h-36 w-36 items-center justify-center rounded-xl bg-stone-100" aria-label="Menjana kod QR DuitNow">
+                <QrCode aria-hidden="true" className="h-8 w-8 text-stone-500" />
               </div>
             )}
 
@@ -264,17 +288,17 @@ export default function QrGiftSection({ data, variant = 'royal' }) {
               id="btn-copy-bank-account"
               type="button"
               onClick={handleCopyAccount}
-              className="mt-3 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full px-4 py-1.5 text-[11px] font-semibold transition-opacity hover:opacity-85"
+              className="mt-3 inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition-opacity hover:opacity-85 active:opacity-75"
               style={{ backgroundColor: s.btnBg, color: s.btnColor, border: s.cardBorder }}
             >
               {copiedAcc ? (
                 <>
-                  <Check className="h-3.5 w-3.5" />
+                  <Check aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Nombor Akaun Disalin</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5" />
+                  <Copy aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>Salin No. Akaun</span>
                 </>
               )}
